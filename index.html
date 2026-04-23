@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio — Samuthra P</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #111111;
+    --white: #FFFFFF;
+    --off-white: #F5F4F0;
+    --gray: #888;
+    --light-gray: #E8E6E1;
+    --blue: #1A56F0;
+    --pad: clamp(32px, 6vw, 80px) clamp(16px, 5vw, 60px);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; }
+
+  /* ═══════════════════════════ HERO ═══════════════════════════ */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    background: var(--off-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: clamp(60px, 10vw, 80px) clamp(16px, 5vw, 40px) 0;
+  }
+
+  .hero-my {
+    position: absolute;
+    top: clamp(5%, 7%, 9%);
+    left: clamp(4%, 5%, 7%);
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(44px, 8vw, 120px);
+    color: var(--black);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    z-index: 5;
+    animation: up 1s ease both;
+  }
+
+  .hero-outline {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(44px, 10vw, 140px);
+    color: transparent;
+    -webkit-text-stroke: 2px var(--black);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    animation: up 1s ease 0.2s both;
+  }
+
+  .hero-watermark {
+    position: absolute;
+    bottom: -10px;
+    left: 0; right: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(50px, 14vw, 200px);
+    font-weight: 900;
+    font-style: italic;
+    color: transparent;
+    -webkit-text-stroke: 1.5px #CCCCCC;
+    text-align: center;
+    line-height: 1;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── Profile photo — LARGER ── */
+  .hero-photo {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .hero-photo img {
+    height: clamp(420px, 65vh, 640px); /* ★ increased from 380/55/560 */
+    width: auto;
+    max-width: clamp(300px, 45vw, 480px);
+    object-fit: contain;
+    object-position: bottom;
+    display: block;
+    filter: grayscale(100%);
+    mix-blend-mode: multiply;
+  }
+
+  /* Fallback silhouette */
+  .hero-sil {
+    width: clamp(160px, 24vw, 310px);
+    height: clamp(300px, 48vw, 520px);
+    background: linear-gradient(160deg,#BBBBBB,#888888);
+    border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-sil::before {
+    content: '';
+    width: 60px; height: 60px;
+    background: #999;
+    border-radius: 50%;
+    position: absolute;
+    top: 30px; left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .hero-credit {
+    position: absolute;
+    right: clamp(4%, 5%, 6%);
+    bottom: clamp(14%, 18%, 20%);
+    text-align: right;
+    z-index: 6;
+    animation: up 1s ease 0.4s both;
+  }
+  .hero-credit .nm  { font-size: clamp(12px, 1.5vw, 15px); font-weight: 600; color: var(--black); letter-spacing: 0.02em; }
+  .hero-credit .nm span { color: var(--blue); }
+  .hero-credit .sub { font-size: clamp(9px, 1.1vw, 11px); color: var(--gray); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+
+  @keyframes up {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ═══════════════════════════ ABOUT ═══════════════════════════ */
+  .about-wrap {
+    padding: var(--pad);
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 5vw, 60px);
+    align-items: start;
+  }
+  .about-wrap .label {
+    font-size: clamp(9px, 1.1vw, 11px); font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gray); margin-bottom: 14px;
+  }
+  .about-wrap h2 { font-size: clamp(13px, 1.8vw, 20px); font-weight: 400; line-height: 1.6; }
+  .about-wrap h2 span { color: var(--blue); font-weight: 700; }
+  .role-big {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(50px, 10vw, 130px);
+    line-height: 0.88; color: #2A2A2A; letter-spacing: 0.02em;
+  }
+  .role-script {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 9vw, 120px);
+    font-weight: 700; font-style: italic; color: var(--blue);
+    line-height: 1; display: block; margin-top: -8px;
+  }
+
+  /* Info row */
+  .info-row {
+    max-width: 1100px; margin: 0 auto;
+    padding: 40px clamp(16px, 5vw, 60px) clamp(32px, 5vw, 60px);
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: clamp(24px, 5vw, 60px);
+    border-top: 1px solid var(--light-gray);
+  }
+  .info-row h4 {
+    font-size: clamp(9px, 1.1vw, 11px); font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gray); margin-bottom: 10px;
+  }
+  .info-row p { font-size: clamp(12px, 1.4vw, 14px); line-height: 1.85; color: var(--black); }
+  .info-row a { color: var(--blue); text-decoration: none; }
+  .sk { display: inline-flex; align-items: center; gap: 6px; background: var(--white); border: 1px solid var(--light-gray); border-radius: 4px; padding: 5px 10px; font-size: clamp(10px, 1.2vw, 12px); font-weight: 500; margin: 3px 3px 3px 0; }
+  .sd { width:10px; height:10px; border-radius:2px; flex-shrink:0; }
+
+  /* ═══════════════════════════ RESUME ═══════════════════════════ */
+  .resume { background: var(--off-white); padding: var(--pad); }
+  .resume-in {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: clamp(24px, 5vw, 60px);
+  }
+  .rc h3 {
+    font-size: clamp(10px, 1.2vw, 12px); font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--black);
+    border-bottom: 2px solid var(--black); padding-bottom: 10px; margin-bottom: 24px;
+  }
+  .ei { margin-bottom: 22px; }
+  .ei .co { font-size: clamp(11px, 1.3vw, 13px); font-weight: 700; color: var(--blue); margin-bottom: 2px; }
+  .ei .ro { font-size: clamp(11px, 1.3vw, 13px); font-weight: 600; color: var(--black); }
+  .ei .du { font-size: clamp(10px, 1.2vw, 12px); color: var(--gray); margin-bottom: 8px; }
+  .ei ul { list-style: disc; padding-left: 16px; }
+  .ei ul li { font-size: clamp(10px, 1.2vw, 12px); color: #444; line-height: 1.7; margin-bottom: 3px; }
+  .sg { font-size: clamp(9px, 1.1vw, 11px); color: var(--gray); font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin: 16px 0 8px; }
+
+  /* ═══════════════════════════ SECTION BANNER ═══════════════════════════ */
+  .banner {
+    position: relative; overflow: hidden;
+    padding: 60px 0 0; text-align: center; line-height: 1;
+  }
+  .banner .bg {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(60px, 14vw, 200px); font-weight: 900; font-style: italic;
+    color: transparent; -webkit-text-stroke: 1px #DDDDDD;
+    display: block; letter-spacing: -0.02em; user-select: none;
+  }
+  .banner .fg {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(22px, 5vw, 70px); letter-spacing: 0.14em; color: var(--black);
+    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  /* ═══════════════════════════ LOGOFOLIO ═══════════════════════════ */
+  .logo-sec { padding: 20px clamp(16px,5vw,60px) clamp(40px,7vw,80px); max-width: 1100px; margin: 0 auto; }
+  .logo-intro {
+    text-align: center; font-size: clamp(12px,1.4vw,14px); color: var(--gray);
+    max-width: 580px; margin: 0 auto 40px; line-height: 1.75;
+  }
+
+  .draft-row { display: flex; justify-content: center; gap: clamp(12px,2vw,24px); margin-bottom: 40px; flex-wrap: wrap; }
+  .draft-item {
+    width: clamp(72px,10vw,120px); height: clamp(72px,10vw,120px);
+    border: 1.5px dashed #BBBBBB; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; background: var(--white);
+  }
+  .draft-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+  .logo-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: clamp(8px,1.5vw,16px); }
+  .lc {
+    aspect-ratio: 1;
+    border: 1.5px solid #E0DEDB; border-radius: clamp(10px,1.5vw,20px);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: clamp(8px,1.5vw,14px); cursor: pointer; overflow: hidden;
+    background: var(--white);
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .lc:hover { box-shadow: 0 10px 34px rgba(0,0,0,0.10); transform: translateY(-4px); }
+  .lc-img { width: 100%; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .lc-img img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .lc-lbl { font-size: clamp(8px,1vw,10px); color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 10px; text-align: center; flex-shrink: 0; }
+
+  .lc-img.ph {
+    background: #F5F4F0; border-radius: 10px; font-size: clamp(8px,1vw,10px);
+    color: #BBBBBB; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; text-align: center; padding: 10px;
+    flex-direction: column; gap: 6px; display: flex;
+  }
+  .lc-img.ph .ph-icon { font-size: clamp(18px,2.5vw,26px); opacity: 0.35; }
+
+  /* ═══════════════════════════ BRANDINGS ═══════════════════════════ */
+  .brand-sec { padding: 20px clamp(16px,5vw,60px) clamp(40px,7vw,80px); max-width: 1100px; margin: 0 auto; }
+  .bp { margin-bottom: clamp(40px,7vw,70px); }
+  .bp .bl { font-size: clamp(9px,1.1vw,11px); font-weight: 700; color: var(--blue); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+  .bp .bt { font-family: 'Bebas Neue', cursive; font-size: clamp(24px,4vw,38px); letter-spacing: 0.1em; color: var(--black); margin-bottom: 20px; }
+
+  .bg3 { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: clamp(6px,1.2vw,12px); margin-bottom: clamp(6px,1.2vw,12px); }
+  .bg2 { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(6px,1.2vw,12px); margin-bottom: clamp(6px,1.2vw,12px); }
+  .bg1 { display: grid; grid-template-columns: 1fr; gap: clamp(6px,1.2vw,12px); margin-bottom: clamp(6px,1.2vw,12px); }
+
+  .bc {
+    border-radius: clamp(8px,1.5vw,16px); overflow: hidden;
+    background: #EDEAE4; height: clamp(140px,22vw,250px);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .bc.tall  { min-height: clamp(180px,28vw,340px); }
+  .bc.short { min-height: clamp(90px,13vw,140px); }
+  .bc img   { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .bc.empty {
+    background: #FAF9F6; border: 2px dashed #DDDDDD;
+    flex-direction: column; gap: 8px;
+  }
+  .bc.empty .ei-icon { font-size: clamp(20px,2.5vw,30px); opacity: 0.3; }
+  .bc.empty .ei-txt  { font-size: clamp(9px,1.1vw,11px); font-family: 'Inter', sans-serif; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #BBBBBB; }
+
+  .bc-cap {
+    text-align: center; font-size: clamp(12px,1.4vw,14px); color: var(--gray);
+    line-height: 1.7; max-width: 620px; margin: 16px auto 0;
+  }
+  .bc-cap strong { color: var(--blue); display: block; font-size: clamp(13px,1.5vw,15px); font-weight: 700; margin-bottom: 4px; }
+
+  /* ═══════════════════════════ SOCIAL POSTS ═══════════════════════════ */
+  .social-sec { padding: 20px clamp(16px,5vw,60px) clamp(40px,7vw,80px); max-width: 1100px; margin: 0 auto; }
+
+  .phones {
+    display: flex; justify-content: center;
+    position: relative; height: clamp(240px,35vw,340px); margin-bottom: 60px;
+  }
+  .pf {
+    width: clamp(100px,12vw,148px); height: clamp(200px,24vw,296px);
+    background: #1A1A1A; border-radius: 24px; border: 3px solid #2A2A2A;
+    position: absolute; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.30);
+  }
+  .pf::before {
+    content: ''; position: absolute;
+    top: 9px; left: 50%; transform: translateX(-50%);
+    width: clamp(28px,4vw,42px); height: 7px; background: #2A2A2A; border-radius: 4px; z-index: 10;
+  }
+  .ps { position: absolute; inset: 3px; border-radius: 21px; overflow: hidden; background: #222; }
+  .ps img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pf:nth-child(1) { left: calc(50% - 240px); top: 30px; transform: rotate(-11deg); }
+  .pf:nth-child(2) { left: calc(50% - 74px);  top: 4px;  z-index: 3; }
+  .pf:nth-child(3) { left: calc(50% + 100px); top: 22px; transform: rotate(9deg); }
+
+  .pgw { background: var(--off-white); border-radius: clamp(10px,2vw,20px); padding: clamp(16px,2.5vw,30px); margin-bottom: 30px; }
+  .pgw h4 { font-size: clamp(9px,1.1vw,11px); letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); font-weight: 700; margin-bottom: 18px; }
+  .pg { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(8px,1.5vw,14px); }
+  .pc {
+    aspect-ratio: 1; border-radius: clamp(8px,1.5vw,14px); overflow: hidden;
+    cursor: pointer; background: #E8E6E0; transition: transform 0.22s;
+    position: relative;
+  }
+  .pc:hover { transform: scale(1.04); }
+  .pc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pc.empty {
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', cursive; font-size: clamp(12px,1.5vw,16px);
+    color: #BBBBBB; letter-spacing: 0.08em; flex-direction: column; gap: 6px;
+  }
+  .pc.empty .pe-icon { font-size: clamp(20px,2.5vw,28px); opacity: 0.3; }
+
+  .tilt-wrap {
+    position: relative; height: clamp(280px,38vw,420px);
+    border-radius: clamp(10px,2vw,18px); background: #F8F7F3; overflow: hidden;
+  }
+  .tc {
+    position: absolute; width: clamp(100px,14vw,164px); height: clamp(100px,14vw,164px);
+    border-radius: clamp(8px,1.2vw,14px); overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+    border: 2px solid rgba(255,255,255,0.9); background: #E8E6E0;
+  }
+  .tc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tc.empty { display: flex; align-items: center; justify-content: center; font-size: clamp(8px,1vw,10px); color: #BBBBBB; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; flex-direction: column; gap: 4px; }
+  .tc.empty .te-icon { font-size: clamp(16px,2vw,22px); opacity: 0.3; }
+  .tc:nth-child(1) { top:20px;  left:3%;  transform:rotate(-9deg); }
+  .tc:nth-child(2) { top:8px;   left:21%; transform:rotate(-2deg); }
+  .tc:nth-child(3) { top:4px;   left:40%; transform:rotate(4deg); }
+  .tc:nth-child(4) { top:14px;  left:60%; transform:rotate(-6deg); }
+  .tc:nth-child(5) { top:210px; left:8%;  transform:rotate(7deg); }
+  .tc:nth-child(6) { top:228px; left:30%; transform:rotate(-4deg); }
+  .tc:nth-child(7) { top:215px; left:53%; transform:rotate(8deg); }
+  .tc:nth-child(8) { top:200px; left:74%; transform:rotate(-5deg); }
+
+  /* ═══════════════════════════ CONTACT ═══════════════════════════ */
+  .contact {
+    background: var(--black); color: var(--white);
+    padding: clamp(50px,8vw,90px) clamp(16px,5vw,60px) clamp(30px,5vw,60px);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .contact::before {
+    content: 'HIRE ME';
+    position: absolute; font-family: 'Bebas Neue', cursive;
+    font-size: clamp(60px,16vw,240px); color: rgba(255,255,255,0.03);
+    letter-spacing: 0.15em; top: 50%; left: 50%;
+    transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none;
+  }
+  .contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px,5vw,72px); font-weight: 400; font-style: italic;
+    position: relative; z-index: 2; margin-bottom: 14px; line-height: 1.15;
+  }
+  .contact h2 span { color: var(--blue); font-weight: 700; }
+  .contact > p { color: rgba(255,255,255,0.5); font-size: clamp(13px,1.5vw,15px); margin-bottom: 44px; position: relative; z-index: 2; }
+  .cbtns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; position: relative; z-index: 2; margin-bottom: 70px; }
+  .btn-p {
+    background: var(--blue); color: #fff; border: none;
+    padding: clamp(10px,1.5vw,14px) clamp(20px,3vw,34px);
+    border-radius: 50px; font-size: clamp(12px,1.4vw,14px); font-weight: 600;
+    cursor: pointer; letter-spacing: 0.03em; text-decoration: none; display: inline-block;
+    transition: opacity 0.2s;
+  }
+  .btn-p:hover { opacity: 0.82; }
+  .btn-g {
+    background: transparent; color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    padding: clamp(10px,1.5vw,14px) clamp(20px,3vw,34px);
+    border-radius: 50px; font-size: clamp(12px,1.4vw,14px); font-weight: 500;
+    cursor: pointer; letter-spacing: 0.03em; text-decoration: none; display: inline-block;
+    transition: border-color 0.2s;
+  }
+  .btn-g:hover { border-color: rgba(255,255,255,0.8); }
+
+  .foot {
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    position: relative; z-index: 2; flex-wrap: wrap; gap: 16px;
+  }
+  .foot-logo { font-family: 'Bebas Neue', cursive; font-size: clamp(16px,2.5vw,22px); letter-spacing: 0.14em; color: #fff; }
+  .foot-links { display: flex; gap: clamp(12px,2vw,24px); flex-wrap: wrap; }
+  .foot-links a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: clamp(11px,1.3vw,13px); transition: color 0.2s; }
+  .foot-links a:hover { color: #fff; }
+  .foot-copy { font-size: clamp(10px,1.2vw,12px); color: rgba(255,255,255,0.28); }
+
+  /* ═══════════════════════════ RESPONSIVE BREAKPOINTS ═══════════════════════════ */
+
+  /* Large tablets / small laptops */
+  @media (max-width: 1024px) {
+    .logo-grid { grid-template-columns: repeat(3,1fr); }
+    .resume-in { grid-template-columns: 1fr 1fr; }
+    .resume-in .rc:last-child { grid-column: 1 / -1; }
+  }
+
+  /* Tablets */
+  @media (max-width: 768px) {
+    .about-wrap { grid-template-columns: 1fr; gap: 20px; }
+    .info-row { grid-template-columns: 1fr; gap: 20px; }
+    .resume-in { grid-template-columns: 1fr; }
+    .resume-in .rc:last-child { grid-column: auto; }
+    .logo-grid { grid-template-columns: repeat(2,1fr); }
+    .pg { grid-template-columns: repeat(2,1fr); }
+    .bg3 { grid-template-columns: 1fr 1fr; }
+    .bg3 .bc:last-child { grid-column: 1 / -1; }
+    .bg2 { grid-template-columns: 1fr 1fr; }
+    .tilt-wrap { display: none; }
+    .phones { display: none; }
+  }
+
+  /* Mobile */
+  @media (max-width: 480px) {
+    .hero-my { font-size: clamp(36px,9vw,56px); top: 4%; left: 4%; }
+    .hero-outline { font-size: clamp(34px,10vw,56px); }
+    .hero-photo img {
+      height: clamp(320px, 60vw, 420px);
+      max-width: 85vw;
+    }
+    .hero-credit { right: 4%; bottom: 10%; }
+    .logo-grid { grid-template-columns: repeat(2,1fr); }
+    .pg { grid-template-columns: repeat(2,1fr); }
+    .bg3 { grid-template-columns: 1fr; }
+    .bg2 { grid-template-columns: 1fr; }
+    .bg3 .bc:last-child { grid-column: auto; }
+    .foot { flex-direction: column; text-align: center; align-items: center; }
+    .foot-links { justify-content: center; }
+    .pf:nth-child(1) { left: calc(50% - 160px); }
+    .pf:nth-child(3) { left: calc(50% + 70px); }
+  }
+
+  /* Very small screens */
+  @media (max-width: 360px) {
+    .logo-grid { grid-template-columns: 1fr 1fr; }
+    .draft-item { width: 60px; height: 60px; }
+    .cbtns { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-my">My</div>
+  <div class="hero-outline">PORTFOLIO</div>
+
+  <div class="hero-photo" id="heroPhotoWrap">
+    <img src="z/Gemini_Generated_Image_avimq7avimq7avim-removebg-preview.png" alt="Samuthra P"
+         onload="document.getElementById('heroSil').style.display='none'"
+         onerror="this.style.display='none'">
+    <div class="hero-sil" id="heroSil"></div>
+  </div>
+
+  <div class="hero-watermark">Samuthra</div>
+
+  <div class="hero-credit">
+    <p class="nm">Samuthra <span>P</span></p>
+    <p class="sub">Graphic Designer</p>
+  </div>
+</section>
+
+
+<section class="about-wrap">
+  <div>
+    <p class="label">About me</p>
+    <h2>My Name is <span>Samuthra</span> and I am a Freelance</h2>
+  </div>
+  <div>
+    <div class="role-big">Graphic</div>
+    <span class="role-script">designer.</span>
+  </div>
+</section>
+
+<div class="info-row">
+  <div>
+    <h4>About Me</h4>
+    <p style="margin-bottom:24px;">I am a graphic designer with confidence in my abilities and the capacity to work effectively under tight deadlines. My passion lies in creating social media visuals, branding, and video editing projects. Each day, I strive to push the boundaries of my creativity and deliver outstanding results.</p>
+  </div>
+  <div>
+    <h4>Personal Info</h4>
+    <p>
+      <strong>Name &nbsp;&nbsp;&nbsp;:</strong> Samuthra P<br>
+      <strong>Phone &nbsp;&nbsp;:</strong> <a href="tel:+918111057985">+91 81110 57985</a><br>
+      <strong>Email &nbsp;&nbsp;&nbsp;:</strong> <a href="mailto:samuthra162005@gmail.com">samuthra162005@gmail.com</a><br>
+      <strong>Location:</strong> Erode, Tamil Nadu, India<br>
+      <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/samuthra-paramasivam/" target="_blank">samuthra-paramasivam</a>
+    </p>
+  </div>
+</div>
+
+
+<section class="resume">
+  <div class="resume-in">
+    <div class="rc">
+      <h3>Profile</h3>
+      <div class="ei">
+        <div class="co">Creative Designer</div>
+        <div class="ro">Freelance & Self-Learning</div>
+        <div class="du">Graphic · Web · Video · Content</div>
+        <ul>
+          <li>Passionate creative designer with skills in graphic design, web design, and video editing.</li>
+          <li>Strong interest in building branding visuals and modern UI designs for real-world projects.</li>
+          <li>Experienced in content writing and creative storytelling for digital media.</li>
+          <li>Able to work effectively under tight deadlines with an eye for detail and aesthetics.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rc">
+      <h3>Education</h3>
+      <div class="ei">
+        <div class="co">Kangeyam Institute of Technology</div>
+        <div class="ro">B.E. Computer Science & Engineering</div>
+        <div class="du">2022 – 2026</div>
+        <ul>
+          <li>Current CGPA: <strong>8.39</strong></li>
+          <li>Focused on web development, UI/UX design, and software engineering fundamentals.</li>
+          <li>Active participant in college design and tech events.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rc">
+      <h3>Skills</h3>
+      <p class="sg">Creative Tools</p>
+      <span class="sk"><span class="sd" style="background:#001EFF;"></span>Photoshop</span>
+      <span class="sk"><span class="sd" style="background:#FF7C00;"></span>Illustrator</span>
+      <span class="sk"><span class="sd" style="background:#7B2DF0;"></span>Figma</span>
+      <span class="sk"><span class="sd" style="background:#0091EA;"></span>Canva</span>
+      <span class="sk"><span class="sd" style="background:#00C853;"></span>InShot</span>
+      <span class="sk"><span class="sd" style="background:#FF1744;"></span>Adobe</span>
+      <p class="sg" style="margin-top:18px;">Specializations</p>
+      <span class="sk">Web Design</span>
+      <span class="sk">Graphic Design</span>
+      <span class="sk">Video Editing</span>
+      <span class="sk">Content Writing</span>
+      <span class="sk">UI/UX</span>
+      <span class="sk">Logo Design</span>
+      <span class="sk">Brand Identity</span>
+      <span class="sk">Social Media</span>
+    </div>
+  </div>
+</section>
+
+
+<div class="banner">
+  <span class="bg">Logofolio</span>
+  <span class="fg">LOGOFOLIO.</span>
+</div>
+
+<section class="logo-sec">
+  <p class="logo-intro">A collection of logos designed for clients across food, beauty, fashion, and lifestyle — each rooted in brand story and visual identity.</p>
+
+  <div class="draft-row">
+    <div class="draft-item"><img src="z/logo1.png" alt="Draft 1" onerror="this.style.display='none'"></div>
+    <div class="draft-item"><img src="z/logo2.png" alt="Draft 2" onerror="this.style.display='none'"></div>
+    <div class="draft-item"><img src="z/logo3.png" alt="Draft 3" onerror="this.style.display='none'"></div>
+    <div class="draft-item"><img src="z/logo4.png" alt="Draft 4" onerror="this.style.display='none'"></div>
+  </div>
+
+  <div class="logo-grid">
+    <div class="lc">
+      <div class="lc-img" id="li1">
+        <img src="z/logo1.png" alt="Logo 1" onload="document.getElementById('lp1').style.display='none'" onerror="this.style.display='none'">
+        <div class="lc-img ph" id="lp1"><span class="ph-icon">🖼️</span>logo1.png</div>
+      </div>
+    </div>
+    <div class="lc">
+      <div class="lc-img" id="li2">
+        <img src="z/logo2.png" alt="Logo 2" onload="document.getElementById('lp2').style.display='none'" onerror="this.style.display='none'">
+        <div class="lc-img ph" id="lp2"><span class="ph-icon">🖼️</span>logo2.png</div>
+      </div>
+    </div>
+    <div class="lc">
+      <div class="lc-img" id="li3">
+        <img src="z/logo3.png" alt="Logo 3" onload="document.getElementById('lp3').style.display='none'" onerror="this.style.display='none'">
+        <div class="lc-img ph" id="lp3"><span class="ph-icon">🖼️</span>logo3.png</div>
+      </div>
+    </div>
+    <div class="lc">
+      <div class="lc-img" id="li4">
+        <img src="tinified/dress.png" alt="Logo 4" onload="document.getElementById('lp4').style.display='none'" onerror="this.style.display='none'">
+        <div class="lc-img ph" id="lp4"><span class="ph-icon">🖼️</span>logo4.png</div>
+      </div>
+    </div>
+    <div class="lc">
+      <div class="lc-img" id="li5">
+        <img src="z/logo11s.png" alt="Logo 5" onload="document.getElementById('lp5').style.display='none'" onerror="this.style.display='none'">
+        <div class="lc-img ph" id="lp5"><span class="ph-icon">🖼️</span>logo5.png</div>
+      </div>
+    </div>
+    <div class="lc">
+      <div class="lc-img" id="li6">
+        <img src="tinified/food.png" alt="Logo 6" onload="document.getElementById('lp6').style.display='none'" onerror="this.style.display='none'">
+        <div class="lc-img ph" id="lp6"><span class="ph-icon">🖼️</span>logo6.png</div>
+      </div>
+    </div>
+    <div class="lc">
+      <div class="lc-img" id="li7">
+        <img src="z/randama attics.png" alt="Logo 7" onload="document.getElementById('lp7').style.display='none'" onerror="this.style.display='none'">
+        <div class="lc-img ph" id="lp7"><span class="ph-icon">🖼️</span>logo7.png</div>
+      </div>
+    </div>
+    <div class="lc">
+      <div class="lc-img" id="li8">
+        <img src="tinified/elorea.png" alt="Logo 8" onload="document.getElementById('lp8').style.display='none'" onerror="this.style.display='none'">
+        <div class="lc-img ph" id="lp8"><span class="ph-icon">🖼️</span>logo8.png</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="banner">
+  <span class="bg">Brandings</span>
+  <span class="fg">BRANDINGS.</span>
+</div>
+
+<section class="brand-sec">
+
+  <div class="bp">
+    <div class="bl">Brand Identity · Beauty & Cosmetics</div>
+    <div class="bt">ELOREA COSMETIC</div>
+    <div class="bg3">
+      <div class="bc" id="bc_el1"><img src="tinified/eye1.png" alt="Elorea 1" onload="document.getElementById('bc_el1').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_el1').classList.add('empty'); document.getElementById('bc_el1').innerHTML='<span class=\'ei-icon\'>💄</span><span class=\'ei-txt\'>brand_el1.png</span>'"></div>
+      <div class="bc" id="bc_el2"><img src="tinified/eye2.png" alt="Elorea 2" onload="document.getElementById('bc_el2').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_el2').classList.add('empty'); document.getElementById('bc_el2').innerHTML='<span class=\'ei-icon\'>💄</span><span class=\'ei-txt\'>brand_el2.png</span>'"></div>
+      <div class="bc tall" id="bc_el3"><img src="tinified/e1.jpg" alt="Elorea 3" onload="document.getElementById('bc_el3').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_el3').classList.add('empty'); document.getElementById('bc_el3').innerHTML='<span class=\'ei-icon\'>🫙</span><span class=\'ei-txt\'>brand_el3.png</span>'"></div>
+    </div>
+    <div class="bg2">
+      <div class="bc short" id="bc_el4"><img src="tinified/atxp-pics-1776935246404.jpg" alt="Elorea 4" onload="document.getElementById('bc_el4').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_el4').classList.add('empty'); document.getElementById('bc_el4').innerHTML='<span class=\'ei-icon\'>🧴</span><span class=\'ei-txt\'>brand_el4.png</span>'"></div>
+      <div class="bc short" id="bc_el5"><img src="tinified/e4.png" alt="Elorea 5" onload="document.getElementById('bc_el5').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_el5').classList.add('empty'); document.getElementById('bc_el5').innerHTML='<span class=\'ei-icon\'>✨</span><span class=\'ei-txt\'>brand_el5.png</span>'"></div>
+    </div>
+    <p class="bc-cap"><strong>Elorea Cosmetic</strong>An elegant beauty brand built on a foundation of femininity and confidence — featuring a refined logo, product packaging, and campaign visuals unified under one luxurious aesthetic.</p>
+  </div>
+
+  <div class="bp">
+    <div class="bl">Brand Identity · Apparel</div>
+    <div class="bt">BS SHIRT BRAND</div>
+    <div class="bg3">
+      <div class="bc" id="bc_bs1"><img src="z/shirt1.png" alt="BS Brand 1" style="height:100%;object-fit:cover;" onload="document.getElementById('bc_bs1').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_bs1').classList.add('empty'); document.getElementById('bc_bs1').innerHTML='<span class=\'ei-icon\'>👕</span><span class=\'ei-txt\'>brand_bs1.png</span>'"></div>
+      <div class="bc" id="bc_bs2"><img src="shirt3.png" alt="BS Brand 2" style="height:100%;object-fit:cover;" onload="document.getElementById('bc_bs2').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_bs2').classList.add('empty'); document.getElementById('bc_bs2').innerHTML='<span class=\'ei-icon\'>👕</span><span class=\'ei-txt\'>brand_bs2.png</span>'"></div>
+      <div class="bc tall" id="bc_bs3"><img src="shirt2.png" alt="BS Brand 3" style="height:100%;" onload="document.getElementById('bc_bs3').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_bs3').classList.add('empty'); document.getElementById('bc_bs3').innerHTML='<span class=\'ei-icon\'>📦</span><span class=\'ei-txt\'>brand_bs3.png</span>'"></div>
+    </div>
+    <div class="bg2">
+      <div class="bc short" id="bc_bs4"><img src="shirt4.png" alt="BS Brand 4" style="height:100%;object-fit:cover;" onload="document.getElementById('bc_bs4').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_bs4').classList.add('empty'); document.getElementById('bc_bs4').innerHTML='<span class=\'ei-icon\'>🎨</span><span class=\'ei-txt\'>brand_bs4.png</span>'"></div>
+      <div class="bc short" id="bc_bs5"><img src="tinified/dress.png" alt="BS Brand 5" onload="document.getElementById('bc_bs5').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_bs5').classList.add('empty'); document.getElementById('bc_bs5').innerHTML='<span class=\'ei-icon\'>🎨</span><span class=\'ei-txt\'>brand_bs5.png</span>'"></div>
+    </div>
+    <p class="bc-cap"><strong>BS Shirt Brand</strong>A complete apparel brand identity — logo, colour palette, label design, and packaging visuals crafted to reflect a bold and wearable aesthetic.</p>
+  </div>
+
+  <div class="bp">
+    <div class="bl">Brand Identity · Food & Beverage</div>
+    <div class="bt">TN BRAND FOOD</div>
+    <div class="bg3">
+      <div class="bc" id="bc_tn1"><img src="tinified/food1.png" alt="TN Brand 1" onload="document.getElementById('bc_tn1').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_tn1').classList.add('empty'); document.getElementById('bc_tn1').innerHTML='<span class=\'ei-icon\'>🍛</span><span class=\'ei-txt\'>brand_tn1.png</span>'"></div>
+      <div class="bc" id="bc_tn2"><img src="tinified/food2.png" alt="TN Brand 2" onload="document.getElementById('bc_tn2').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_tn2').classList.add('empty'); document.getElementById('bc_tn2').innerHTML='<span class=\'ei-icon\'>🍛</span><span class=\'ei-txt\'>brand_tn2.png</span>'"></div>
+      <div class="bc tall" id="bc_tn3"><img src="tinified/food3.png" alt="TN Brand 3" onload="document.getElementById('bc_tn3').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_tn3').classList.add('empty'); document.getElementById('bc_tn3').innerHTML='<span class=\'ei-icon\'>📦</span><span class=\'ei-txt\'>brand_tn3.png</span>'"></div>
+    </div>
+    <div class="bg2">
+      <div class="bc short" id="bc_tn4"><img src="z/food4.png" alt="TN Brand 4" onload="document.getElementById('bc_tn4').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_tn4').classList.add('empty'); document.getElementById('bc_tn4').innerHTML='<span class=\'ei-icon\'>🛍️</span><span class=\'ei-txt\'>brand_tn4.png</span>'"></div>
+      <div class="bc short" id="bc_tn5"><img src="z/food5.png" alt="TN Brand 5" onload="document.getElementById('bc_tn5').classList.remove('empty')" onerror="this.style.display='none'; document.getElementById('bc_tn5').classList.add('empty'); document.getElementById('bc_tn5').innerHTML='<span class=\'ei-icon\'>🍽️</span><span class=\'ei-txt\'>brand_tn5.png</span>'"></div>
+    </div>
+    <p class="bc-cap"><strong>TN Brand Food</strong>A rooted Tamil Nadu food brand celebrating local flavour — bold packaging, traditional colours, and a visual identity that honours cultural heritage while appealing to modern consumers.</p>
+  </div>
+
+</section>
+
+
+<div class="banner">
+  <span class="bg">Posters</span>
+  <span class="fg">SOCIAL MEDIA POSTS.</span>
+</div>
+
+<section class="social-sec">
+
+  <div class="phones">
+    <div class="pf"><div class="ps"><img src="sp1.png" alt="Phone Post 1" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#1A0040,#5A1A8A)'"></div></div>
+    <div class="pf"><div class="ps"><img src="sp3.png" alt="Phone Post 2" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#001A0F,#0A5C30)'"></div></div>
+    <div class="pf"><div class="ps"><img src="sp2.png" alt="Phone Post 3" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#1A0800,#5C2500)'"></div></div>
+  </div>
+
+  <div class="pgw">
+    <h4>Social Media Posts</h4>
+    <div class="pg">
+      <div class="pc" id="pc1"><img src="z/poster56.png" alt="Post 1" onerror="this.style.display='none'; document.getElementById('pc1').classList.add('empty'); document.getElementById('pc1').innerHTML='<span class=\'pe-icon\'>🖼️</span>post1.png'"></div>
+      <div class="pc" id="pc2"><img src="z/ppp.png" alt="Post 2" onerror="this.style.display='none'; document.getElementById('pc2').classList.add('empty'); document.getElementById('pc2').innerHTML='<span class=\'pe-icon\'>🖼️</span>post2.png'"></div>
+      <div class="pc" id="pc3"><img src="z/foodposter1.png" alt="Post 3" onerror="this.style.display='none'; document.getElementById('pc3').classList.add('empty'); document.getElementById('pc3').innerHTML='<span class=\'pe-icon\'>🖼️</span>post3.png'"></div>
+      <div class="pc" id="pc4"><img src="z/poster123.png" alt="Post 4" onerror="this.style.display='none'; document.getElementById('pc4').classList.add('empty'); document.getElementById('pc4').innerHTML='<span class=\'pe-icon\'>🖼️</span>post4.png'"></div>
+      <div class="pc" id="pc5"><img src="z/posterss.png" alt="Post 5" onerror="this.style.display='none'; document.getElementById('pc5').classList.add('empty'); document.getElementById('pc5').innerHTML='<span class=\'pe-icon\'>🖼️</span>post5.png'"></div>
+      <div class="pc" id="pc6"><img src="z/poster23.png" alt="Post 6" onerror="this.style.display='none'; document.getElementById('pc6').classList.add('empty'); document.getElementById('pc6').innerHTML='<span class=\'pe-icon\'>🖼️</span>post6.png'"></div>
+    </div>
+  </div>
+
+  <div class="tilt-wrap">
+    <div class="tc" id="tcc1"><img src="z/poster45.png" alt="Poster 1" onerror="this.style.display='none'; document.getElementById('tcc1').classList.add('empty'); document.getElementById('tcc1').innerHTML='<span class=\'te-icon\'>🖼️</span>poster1.png'"></div>
+    <div class="tc" id="tcc2"><img src="z/neck.png" alt="Poster 2" onerror="this.style.display='none'; document.getElementById('tcc2').classList.add('empty'); document.getElementById('tcc2').innerHTML='<span class=\'te-icon\'>🖼️</span>poster2.png'"></div>
+    <div class="tc" id="tcc3"><img src="z/poster123.png" alt="Poster 3" onerror="this.style.display='none'; document.getElementById('tcc3').classList.add('empty'); document.getElementById('tcc3').innerHTML='<span class=\'te-icon\'>🖼️</span>poster3.png'"></div>
+    <div class="tc" id="tcc4"><img src="z/pppp.png" alt="Poster 4" onerror="this.style.display='none'; document.getElementById('tcc4').classList.add('empty'); document.getElementById('tcc4').innerHTML='<span class=\'te-icon\'>🖼️</span>poster4.png'"></div>
+    <div class="tc" id="tcc5"><img src="z/pp.png" alt="Poster 5" onerror="this.style.display='none'; document.getElementById('tcc5').classList.add('empty'); document.getElementById('tcc5').innerHTML='<span class=\'te-icon\'>🖼️</span>poster5.png'"></div>
+    <div class="tc" id="tcc6"><img src="tinified/Android Medium - 1.png" alt="Poster 6" onerror="this.style.display='none'; document.getElementById('tcc6').classList.add('empty'); document.getElementById('tcc6').innerHTML='<span class=\'te-icon\'>🖼️</span>poster6.png'"></div>
+    <div class="tc" id="tcc7"><img src="tinified/Android Medium - 6.png" alt="Poster 7" onerror="this.style.display='none'; document.getElementById('tcc7').classList.add('empty'); document.getElementById('tcc7').innerHTML='<span class=\'te-icon\'>🖼️</span>poster7.png'"></div>
+    <div class="tc" id="tcc8"><img src="tinified/Admissions 2026 _ Quad Walk.png" alt="Poster 8" onerror="this.style.display='none'; document.getElementById('tcc8').classList.add('empty'); document.getElementById('tcc8').innerHTML='<span class=\'te-icon\'>🖼️</span>poster8.png'"></div>
+  </div>
+</section>
+
+
+<section class="contact">
+  <h2>Let's create something <span>together</span></h2>
+  <p>Open to freelance projects, collaborations &amp; full-time opportunities</p>
+  <div class="cbtns">
+    <a href="mailto:samuthra162005@gmail.com" class="btn-p">Hire Me →</a>
+    <a href="tel:+918111057985" class="btn-g">+91 81110 57985</a>
+    <a href="https://www.linkedin.com/in/samuthra-paramasivam/" target="_blank" class="btn-g">LinkedIn ↗</a>
+  </div>
+  <div class="foot">
+    <div class="foot-logo">SAMUTHRA P.</div>
+    <div class="foot-links">
+      <a href="https://www.linkedin.com/in/samuthra-paramasivam/" target="_blank">LinkedIn</a>
+      <a href="mailto:samuthra162005@gmail.com">Email</a>
+      <a href="tel:+918111057985">Phone</a>
+    </div>
+    <p class="foot-copy">© 2026 Samuthra P. All rights reserved.</p>
+  </div>
+</section>
+
+</body>
+</html>
